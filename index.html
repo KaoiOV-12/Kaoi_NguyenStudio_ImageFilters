@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>IMAGE FILTERS — Bộ lọc ảnh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Droid+Serif:wght@400;700&family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;700;900&family=Montserrat:wght@500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="./filters.css">
+  <script src="./filters.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="masthead"><strong class="masthead-text">˙📷✧˖°˚ KAOI PROJECT ˚°˖✧📷˙</strong></div>
+    <div class="topbar">
+      <a class="brand" href="./" aria-label="IMAGE FILTERS trang chủ">
+        <img class="brand-icon" src="../logo.png" alt="">
+        <span>Nguyen<span class="brand-light">Studio</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a class="nav-link active" href="#editor" aria-current="page">Bộ lọc ảnh</a>
+        <a class="nav-link" href="#effects">Hiệu ứng</a>
+        <a class="nav-link" href="#adjustments">Tinh chỉnh</a>
+      </nav>
+      <span class="local-badge"><span></span> Không gian riêng tư</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="intro-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> GRAPHICS TOOLS <span class="eyebrow-line"></span></p>
+        <h1>IMAGE<br><span>FILTERS</span></h1>
+        <p class="intro-copy">Biến đổi sắc thái, chi tiết và chất liệu ảnh theo phong cách của bạn.</p>
+      </div>
+    </section>
+
+    <section class="filter-workspace" id="editor" aria-label="Công cụ chỉnh bộ lọc ảnh">
+      <div class="section-heading filter-heading">
+        <div><p class="eyebrow">01 / CHỈNH SỬA ẢNH</p><h2>Không gian sáng tạo</h2></div>
+        <div class="filter-actions">
+          <label class="button button-light filter-upload" for="filterImageInput">＋ Mở ảnh<input id="filterImageInput" class="sr-only" type="file" accept="image/*"></label>
+          <button id="resetFilters" class="button button-light" type="button" disabled>Đặt lại</button>
+          <button id="downloadImage" class="button button-dark" type="button" disabled>Tải ảnh</button>
+        </div>
+      </div>
+
+      <div class="filter-layout">
+        <aside class="filter-sidebar">
+          <p class="control-caption">BỘ LỌC</p>
+          <div id="filterCategories" class="filter-categories" role="tablist" aria-label="Nhóm bộ lọc"></div>
+          <div id="filterPresets" class="filter-presets" aria-live="polite"></div>
+          <div class="background-tools">
+            <p class="control-caption">NỀN</p>
+            <button id="autoRemoveBackground" class="background-button" type="button" disabled>Xóa nền tự động</button>
+            <button id="pickBackground" class="background-button" type="button" disabled>Chọn điểm nền trên ảnh</button>
+            <label class="background-tolerance" for="backgroundTolerance">
+              <span>Dung sai</span><output id="backgroundToleranceValue">36</output>
+              <input id="backgroundTolerance" type="range" min="5" max="120" value="36">
+            </label>
+            <button id="restoreBackground" class="background-restore" type="button" disabled>Khôi phục nền</button>
+          </div>
+        </aside>
+
+        <div class="filter-preview-column">
+          <div class="preview-toolbar">
+            <span id="imageDimensions" class="preview-meta">Chưa có ảnh</span>
+            <button id="compareImage" class="compare-button" type="button" disabled>Giữ để xem ảnh gốc</button>
+          </div>
+          <div id="filterDropzone" class="filter-dropzone">
+            <canvas id="filterCanvas" class="filter-canvas hidden" aria-label="Ảnh xem trước đã áp dụng bộ lọc"></canvas>
+            <div id="filterEmpty" class="filter-empty">
+              <span class="empty-icon">✳</span>
+              <h3>Bắt đầu với một bức ảnh</h3>
+              <p>Kéo thả ảnh vào đây hoặc chọn ảnh từ thiết bị của bạn.</p>
+              <label class="button button-dark filter-upload" for="filterImageInput">Chọn ảnh<input class="sr-only" type="file" accept="image/*"></label>
+              <small>Ảnh được xử lý trực tiếp trên thiết bị của bạn.</small>
+            </div>
+          </div>
+          <div class="preview-footer"><span>IMAGE FILTERS</span><span id="activeFilterLabel">Chưa áp dụng bộ lọc</span></div>
+        </div>
+
+        <aside class="filter-adjustments" id="adjustments">
+          <div class="adjustment-heading"><p class="control-caption">TINH CHỈNH</p></div>
+          <div id="adjustmentControls" class="adjustment-controls"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="filter-info-section" id="effects">
+      <div class="section-heading tools-title">
+        <div><p class="eyebrow">02 / KHÁM PHÁ HIỆU ỨNG</p><h2>Năm cách nhìn, một bức ảnh</h2></div>
+        <span class="subtle-label">Chọn nhóm để khám phá các phong cách.</span>
+      </div>
+      <div id="filterInfoGrid" class="filter-info-grid"></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="./"><img class="brand-icon" src="../logo.png" alt=""><span>Nguyen<span class="brand-light">Studio</span></span></a><span>Được tạo cho những ý tưởng đầy màu sắc.</span><span>© 2026 NguyenStudio (is not real)</span></footer>
+  <div id="filterToast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
